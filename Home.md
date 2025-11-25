@@ -41,6 +41,10 @@ If you’re new to the project, begin here:
 Full production instructions: [Deployment Guide](https://github.com/COPIM/intrepid/wiki/Developer-Setup-&-Deployment-Guide)
 
 ---
+## 💻 Software API
+
+The full, [current API documentation](./Package-API-Reference) for Intrepid sets out the code structure and usage, based on docstrings in the code itself.
+---
 
 ## 🤝 Contributing
 
