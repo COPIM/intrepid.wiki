@@ -21,7 +21,7 @@ Whether you’re setting it up for local development or deploying to production,
 
 If you’re new to the project, begin here:
 
-1. [Developer Setup Guide]() — how to run the app locally (SQLite or Postgres)  
+1. [Developer Setup Guide](./Developer-Setup-&-Deployment-Guide) — how to run the app locally (SQLite or Postgres)  
 
 ---
 
@@ -38,7 +38,7 @@ If you’re new to the project, begin here:
 - **Staging / Production** — deploy via **Gunicorn + Nginx + PostgreSQL**  
 - Optional future: Docker-based local/CI setup
 
-Full production instructions: [Deployment Guide]()
+Full production instructions: [Deployment Guide](https://github.com/COPIM/intrepid/wiki/Developer-Setup-&-Deployment-Guide)
 
 ---
 
