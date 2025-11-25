@@ -195,7 +195,7 @@ GRANT ALL PRIVILEGES ON DATABASE intrepid TO intrepid;
 SQL
 ```
 
-Ensure your `.env` matches the DB credentials. Then:
+Ensure your `settings.py` matches the DB credentials. Then:
 
 ```bash
 python manage.py migrate
@@ -225,7 +225,7 @@ For dev, Django will serve static automatically when `DEBUG=True`. In production
 
 ```bash
 sudo apt update
-sudo apt install -y python3.11-venv python3-pip postgresql postgresql-contrib   nginx pkg-config build-essential libpq-dev
+sudo apt install -y python3.11-venv python3-pip postgresql postgresql-contrib nginx pkg-config build-essential libpq-dev
 ```
 
 ### 5.2 Project directory & user
@@ -250,28 +250,7 @@ pip install -r requirements.txt
 '
 ```
 
-If your project needs build tools (e.g., `psycopg`/`psycopg2`), `libpq-dev` is already installed above.
-
-### 5.4 Environment
-
-Create `/srv/intrepid/.env` (owned by `intrepid`, chmod 600):
-
-```env
-SECRET_KEY=change-me
-DEBUG=false
-ALLOWED_HOSTS=app.example.com
-
-DB_NAME=intrepid
-DB_USER=intrepid
-DB_PASSWORD=super-strong-password
-DB_HOST=127.0.0.1
-DB_PORT=5432
-
-STATIC_ROOT=/srv/intrepid/static
-MEDIA_ROOT=/srv/intrepid/media
-```
-
-### 5.5 PostgreSQL database (prod)
+### 5.4 PostgreSQL database (prod)
 
 ```bash
 sudo -u postgres psql <<'SQL'
@@ -284,7 +263,7 @@ SQL
 
 Optional: restrict schema permissions further as needed.
 
-### 5.6 Django setup
+### 5.5 Django setup
 
 ```bash
 sudo -u intrepid bash -lc '
@@ -295,7 +274,7 @@ python manage.py collectstatic --noinput
 '
 ```
 
-### 5.7 Gunicorn systemd service
+### 5.6 Gunicorn systemd service
 
 Create `/etc/systemd/system/intrepid-gunicorn.service`:
 
@@ -330,7 +309,7 @@ sudo systemctl status intrepid-gunicorn
 
 A Unix socket should appear at `/run/intrepid.sock`.
 
-### 5.8 Nginx server block
+### 5.7 Nginx server block
 
 Create `/etc/nginx/sites-available/intrepid`:
 
@@ -371,7 +350,7 @@ sudo nginx -t
 sudo systemctl reload nginx
 ```
 
-### 5.9 HTTPS (Let's Encrypt)
+### 5.8 HTTPS (Let's Encrypt)
 
 ```bash
 sudo apt install -y certbot python3-certbot-nginx
@@ -404,7 +383,7 @@ Logs:
 
 ## 7) Health Checks & Security
 
-- Add a `/healthz` endpoint returning `200 OK`
+- Add a `/health` endpoint returning `200 OK`
 - Set `SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")`
 - Consider:
   - `CSRF_TRUSTED_ORIGINS = ["https://app.example.com"]`
