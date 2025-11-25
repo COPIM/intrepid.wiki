@@ -46,6 +46,11 @@ Full production instructions: [Deployment Guide](https://github.com/COPIM/intrep
 The full [current API documentation](./Package-API-Reference) for Intrepid sets out the code structure and usage, based on docstrings in the code itself.
 
 ---
+## 🌐 Translation and Localization
+
+Intrepid has full multi-lingual support. Please see the entry on [Translations](./Translations) to understand how the system works and what it does behind the scenes.
+
+---
 
 ## 🤝 Contributing
 
