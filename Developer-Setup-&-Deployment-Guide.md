@@ -37,29 +37,124 @@ Install Python deps:
 pip install -r requirements.txt
 ```
 
-Create a `.env` in the project root (co-located with `manage.py`). Example:
+Configure a settings.py file inside the intrepid application. In addition to establishing all Django basics, such as DATABASES, you will need a number of custom settings. These include
 
 ```env
-# Django
-SECRET_KEY=change-me
-DEBUG=true
-ALLOWED_HOSTS=localhost,127.0.0.1
+# Settings for use with Mailgun
+USE_MAILGUN = True
+MAILGUN_ACCESS_KEY = "KEY_HERE"
+MAILGUN_SERVER_NAME = "SERVER_HERE"
+MAILGUN_REQUIRE_TLS = True
+ENABLE_ENHANCED_MAILGUN_FEATURES = True  # Enables email tracking
+FROM_EMAIL = "FROM@EMAIL.COM"
 
-# Database (use either the URL or individual settings)
-# DATABASE_URL=postgres://intrepid:intrepid@localhost:5432/intrepid
 
-DB_NAME=intrepid
-DB_USER=intrepid
-DB_PASSWORD=intrepid
-DB_HOST=localhost
-DB_PORT=5432
+# Static files (CSS, JavaScript, Images)
+# https://docs.djangoproject.com/en/2.2/howto/static-files/
 
-# Static/media
-STATIC_ROOT=.static
-MEDIA_ROOT=.media
+STATIC_URL = "/static/"
+STATIC_ROOT = os.path.join(BASE_DIR, "static")
+STATICFILES_DIRS = [os.path.join(BASE_DIR, "static-assets")]
+
+MEDIA_URL = "/media/"
+MEDIA_ROOT = os.path.join(BASE_DIR, "media")
+
+SUMMERNOTE_THEME = "bs4"
+SUMMERNOTE_CONFIG = {
+    # Using SummernoteWidget - iframe mode, default
+    "iframe": True,
+    # You can put custom Summernote settings
+    "summernote": {
+        # As an example, using Summernote Air-mode
+        "airMode": False,
+        # Change editor size
+        "width": "100%",
+    },
+    "toolbar": [
+        ["style", ["style"]],
+        ["font", ["bold", "italic", "underline", "clear"]],
+        ["fontsize", ["fontsize"]],
+        ["color", ["color"]],
+        ["para", ["ul", "ol", "paragraph"]],
+        ["height", ["height"]],
+        ["table", ["table"]],
+        ["insert", ["link", "picture", "hr", "video"]],
+        ["view", ["fullscreen", "codeview"]],
+        ["help", ["help"]],
+    ],
+}
+
+BLEACH_DEFAULT_WIDGET = "django_summernote.widgets.SummernoteWidget"
+BLEACH_STRIP_TAGS = True
+BLEACH_ALLOWED_TAGS = [
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "p",
+    "br" "b",
+    "i",
+    "u",
+    "em",
+    "ul",
+    "li",
+    "ol",
+    "strong",
+    "a",
+    "table",
+    "tr",
+    "th",
+    "td",
+    "img",
+    "button",
+    "span",
+    "hr",
+    "iframe",
+]
+BLEACH_ALLOWED_ATTRIBUTES = ["href", "title", "style", "src", "alt"]
+
+X_FRAME_OPTIONS = "SAMEORIGIN"
+
+LOGIN_URL = "two_factor:login"
+LOGIN_REDIRECT_URL = "profile"
+LOGOUT_REDIRECT_URL = "two_factor:login"
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+SITE_ID = 2
+
+DATE_FORMAT = "Y-m-d"
+DATETIME_FORMAT = "Y-m-d H:m:s"
+
+REST_FRAMEWORK = {
+    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+    "PAGE_SIZE": 10,
+}
+
+# MATOMO
+MATOMO_SITE_URL = ""
+MATOMO_SITE_ID = None
+
+# AWS backup IAM
+AWS_ACCESS_KEY_ID = "AWS_ACCESS_KEY"
+AWS_SECRET_ACCESS_KEY = "AWS_SECRET_ACCESS_KEY"
+
+AWS_DEFAULT_REGION = "eu-west-2"
+BACKUP_BUCKET = "bucket_name"
+
+# LANGUAGES
+LANGUAGE_CODE = "en"
+USE_I18N = True
+gettext = lambda s: s
+LANGUAGES = (
+    ("de", gettext("German")),
+    ("en", gettext("English")),
+)
+MODELTRANSLATION_DEFAULT_LANGUAGE = "en"
+MODELTRANSLATION_LANGUAGES = ("en", "de")
+MODELTRANSLATION_FALLBACK_LANGUAGES = ("en",)
+MODELTRANSLATION_PREPOPULATE_LANGUAGE = "en"
 ```
-
-> If the project uses `python-dotenv` or `django-environ`, it will pick these up automatically. Otherwise, export them in your shell.
 
 ---
 
